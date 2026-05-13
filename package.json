@@ -2,11 +2,16 @@
   "name": "legis-pt-rag-web",
   "version": "0.1.0",
   "private": true,
+  "description": "Next.js frontend for legis-pt-rag: chat with the Portuguese Constitution.",
+  "author": "RobertoCCC",
+  "license": "MIT",
+  "repository": "github:RobertoCCC/legis-pt-rag-web",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "16.2.6",
