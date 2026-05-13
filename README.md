@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# legis-pt-rag-web
 
-## Getting Started
+Next.js chat frontend for [**legis-pt-rag**](https://github.com/RobertoCCC/legis-pt-rag) — ask the Constitution of the Portuguese Republic in plain Portuguese and get answers grounded in the actual articles.
 
-First, run the development server:
+🌐 **Live demo:** _coming soon_ (deploy on Vercel)
+
+🔌 **API:** https://legis-pt-rag-8p6s.vercel.app
+
+> ⚠️ Educational tool. Generated answers **do not constitute legal advice**.
+
+## Stack
+
+- **Next.js 16** (App Router, Turbopack, static export)
+- **React 19** with `useTransition` for non-blocking submissions
+- **Tailwind CSS v4** (zero-config, dark mode via `prefers-color-scheme`)
+- **TypeScript** strict mode
+
+The frontend is a single static page — the heavy lifting (retrieval + Gemini generation) happens server-side in the Python API.
+
+## Local setup
+
+Requires **Node 20+**.
 
 ```bash
+npm install
+cp .env.example .env.local
+# Optionally override NEXT_PUBLIC_API_BASE_URL to point at a local API
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Var | Default | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | `https://legis-pt-rag-8p6s.vercel.app` | Backend API origin |
 
-## Learn More
+The variable is `NEXT_PUBLIC_*` because the call is made from the browser. The backend is a public, read-only Q&A API with no auth, so this is intentional.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run dev        # dev server with HMR
+npm run build      # production build
+npm run start      # serve the production build
+npm run lint       # eslint
+npm run typecheck  # tsc --noEmit
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Layout
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── layout.tsx     # root layout + metadata
+│   ├── page.tsx       # the chat page (client component)
+│   └── globals.css    # tailwind import + font wiring
+└── lib/
+    └── api.ts         # typed client for /v1/ask
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to `main` → Vercel auto-deploys. No configuration needed; the framework preset handles everything.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
