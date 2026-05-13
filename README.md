@@ -2,7 +2,7 @@
 
 Next.js chat frontend for [**legis-pt-rag**](https://github.com/RobertoCCC/legis-pt-rag) — ask the Constitution of the Portuguese Republic in plain Portuguese and get answers grounded in the actual articles.
 
-🌐 **Live demo:** _coming soon_ (deploy on Vercel)
+🌐 **Live demo:** https://legis-pt-rag-web.vercel.app
 
 🔌 **API:** https://legis-pt-rag-8p6s.vercel.app
 
